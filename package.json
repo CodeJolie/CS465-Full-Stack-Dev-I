@@ -1,0 +1,23 @@
+{
+  "name": "cs465-full-stack-dev-i",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodeJolie/CS465-Full-Stack-Dev-I.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/CodeJolie/CS465-Full-Stack-Dev-I/issues"
+  },
+  "homepage": "https://github.com/CodeJolie/CS465-Full-Stack-Dev-I#readme",
+  "description": "",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
