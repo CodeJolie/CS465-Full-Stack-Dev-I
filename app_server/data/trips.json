@@ -1,0 +1,49 @@
+{
+  "trips": [
+    {
+      "id": "B0101",
+      "destination": "Cancun",
+      "name": "Cancun Getaway",
+      "length": "4 nights / 5 days",
+      "startDate": "Feb 14, 2021",
+      "resort": "Emerald Bay, 3-stars",
+      "perPerson": 799.00
+    },
+    {
+      "id": "B0103",
+      "destination": "Barbados",
+      "name": "Barbados Escape",
+      "length": "5 nights / 6 days",
+      "startDate": "Feb 28, 2021",
+      "resort": "Castaway Cove, 4-stars",
+      "perPerson": 1299.00
+    },
+    {
+      "id": "B0401",
+      "destination": "Panama City",
+      "name": "Panama City Adventure",
+      "length": "4 nights / 5 days",
+      "startDate": "Mar 21, 2021",
+      "resort": "Sunseeker Surf, 4-stars",
+      "perPerson": 1199.00
+    },
+    {
+      "id": "B0701",
+      "destination": "Tahiti",
+      "name": "Tahiti Paradise",
+      "length": "6 nights / 7 days",
+      "startDate": "Mar 28, 2021",
+      "resort": "Hedonist Heaven, 5-stars",
+      "perPerson": 1799.00
+    },
+    {
+      "id": "B0901",
+      "destination": "French Riviera",
+      "name": "French Riviera Luxury",
+      "length": "5 nights / 6 days",
+      "startDate": "Apr 11, 2021",
+      "resort": "Chateau Royal, 5-stars",
+      "perPerson": 2499.00
+    }
+  ]
+}

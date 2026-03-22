@@ -1,4 +1,10 @@
 // app_server/controllers/main.js
+const fs = require('fs');
+const path = require('path');
+
+const tripsData = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '../data/trips.json'), 'utf8')
+);
 
 // Controller function for the homepage
 const index = (req, res) => {
@@ -38,7 +44,8 @@ const news = (req, res) => {
 // Controller function for the travel page
 const travel = (req, res) => {
     res.render('travel', { 
-        title: 'Travel - Travlr Getaways' 
+        title: 'Travel Packages - Travlr Getaways',
+        trips: tripsData.trips 
     });
 };
 
