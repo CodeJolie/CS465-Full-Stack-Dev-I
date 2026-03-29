@@ -1,10 +1,11 @@
 // app_server/controllers/main.js
 const fs = require('fs');
 const path = require('path');
+const Trip = require('../models/trips');
 
-const tripsData = JSON.parse(
-  fs.readFileSync(path.join(__dirname, '../data/trips.json'), 'utf8')
-);
+// const tripsData = JSON.parse(
+//  fs.readFileSync(path.join(__dirname, '../data/trips.json'), 'utf8')
+//);
 
 // Controller function for the homepage
 const index = (req, res) => {
@@ -43,9 +44,20 @@ const news = (req, res) => {
 
 // Controller function for the travel page
 const travel = (req, res) => {
-    res.render('travel', { 
+  // Fetch trips from the database
+  Trip.find({})
+    .then(trips => {
+      res.render('travel', {
         title: 'Travel Packages - Travlr Getaways',
-        trips: tripsData.trips 
+        trips: trips
+      });
+    })
+    .catch(err => {
+      console.error('Error fetching trips:', err);
+      res.status(500).render('error', {
+        title: 'Error',
+        message: 'Could not load travel packages'
+      });
     });
 };
 
