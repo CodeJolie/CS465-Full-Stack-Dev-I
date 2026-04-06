@@ -1,11 +1,7 @@
 // app_server/controllers/main.js
 const fs = require('fs');
 const path = require('path');
-const Trip = require('../models/trips');
-
-// const tripsData = JSON.parse(
-//  fs.readFileSync(path.join(__dirname, '../data/trips.json'), 'utf8')
-//);
+// REMOVED: const Trip = require('../models/trips');
 
 // Controller function for the homepage
 const index = (req, res) => {
@@ -42,23 +38,26 @@ const news = (req, res) => {
     });
 };
 
-// Controller function for the travel page
-const travel = (req, res) => {
-  // Fetch trips from the database
-  Trip.find({})
-    .then(trips => {
-      res.render('travel', {
-        title: 'Travel Packages - Travlr Getaways',
-        trips: trips
-      });
-    })
-    .catch(err => {
-      console.error('Error fetching trips:', err);
-      res.status(500).render('error', {
-        title: 'Error',
-        message: 'Could not load travel packages'
-      });
-    });
+// Controller function for the travel page - NOW CALLS THE API
+const travel = async (req, res) => {
+    try {
+        // Use the API endpoint (same server, port 3000)
+        const response = await fetch(`http://localhost:${process.env.PORT || 3000}/api/trips`);
+        if (!response.ok) {
+            throw new Error(`API responded with status ${response.status}`);
+        }
+        const trips = await response.json();
+        res.render('travel', {
+            title: 'Travel Packages - Travlr Getaways',
+            trips: trips
+        });
+    } catch (err) {
+        console.error('Error fetching trips from API:', err);
+        res.status(500).render('error', {
+            title: 'Error',
+            message: 'Could not load travel packages. Please try again later.'
+        });
+    }
 };
 
 // Controller function for the contact page

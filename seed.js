@@ -1,6 +1,6 @@
 // seed.js - Run this once to populate database
 const mongoose = require('mongoose');
-const Trip = require('./app_server/models/trips');
+const Trip = require('./app_api/models/trips');
 const tripsData = require('./data/trips.json');
 
 async function seedDB() {
