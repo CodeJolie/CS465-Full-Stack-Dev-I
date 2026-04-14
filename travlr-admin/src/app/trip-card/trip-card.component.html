@@ -1,0 +1,12 @@
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title">{{ trip.name }}</h5>
+    <p class="card-text">Destination: {{ trip.destination }}</p>
+    <p class="card-text">Length: {{ trip.length }}</p>
+    <p class="card-text">Start: {{ trip.startDate }}</p>
+    <p class="card-text">Resort: {{ trip.resort }}</p>
+    <p class="card-text">Price: ${{ trip.perPerson }}</p>
+    <button class="btn btn-primary mr-2" (click)="onEdit()">Edit</button>
+    <button class="btn btn-danger" (click)="onDelete()">Delete</button>
+  </div>
+</div>

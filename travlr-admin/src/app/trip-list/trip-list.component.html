@@ -1,0 +1,77 @@
+<div class="container mt-4">
+  <h2>Admin: Manage Trips</h2>
+
+  <!-- Add New Trip Form -->
+  <div class="card mb-4">
+    <div class="card-header">Add New Trip</div>
+    <div class="card-body">
+      <div class="form-row">
+        <div class="col">
+          <input type="text" class="form-control" placeholder="ID" [(ngModel)]="newTrip.id">
+        </div>
+        <div class="col">
+          <input type="text" class="form-control" placeholder="Destination" [(ngModel)]="newTrip.destination">
+        </div>
+        <div class="col">
+          <input type="text" class="form-control" placeholder="Name" [(ngModel)]="newTrip.name">
+        </div>
+        <div class="col">
+          <input type="text" class="form-control" placeholder="Length" [(ngModel)]="newTrip.length">
+        </div>
+        <div class="col">
+          <input type="text" class="form-control" placeholder="Start Date" [(ngModel)]="newTrip.startDate">
+        </div>
+        <div class="col">
+          <input type="text" class="form-control" placeholder="Resort" [(ngModel)]="newTrip.resort">
+        </div>
+        <div class="col">
+          <input type="number" class="form-control" placeholder="Price" [(ngModel)]="newTrip.perPerson">
+        </div>
+        <div class="col-auto">
+          <button class="btn btn-success" (click)="addTrip()">Add Trip</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Trip Inline Form -->
+  <div *ngIf="editingTrip" class="card mb-4 border-warning">
+    <div class="card-header">Edit Trip: {{ editingTrip.name }}</div>
+    <div class="card-body">
+      <div class="form-row">
+        <div class="col">
+          <input type="text" class="form-control" [(ngModel)]="editingTrip.id" placeholder="ID">
+        </div>
+        <div class="col">
+          <input type="text" class="form-control" [(ngModel)]="editingTrip.destination" placeholder="Destination">
+        </div>
+        <div class="col">
+          <input type="text" class="form-control" [(ngModel)]="editingTrip.name" placeholder="Name">
+        </div>
+        <div class="col">
+          <input type="text" class="form-control" [(ngModel)]="editingTrip.length" placeholder="Length">
+        </div>
+        <div class="col">
+          <input type="text" class="form-control" [(ngModel)]="editingTrip.startDate" placeholder="Start Date">
+        </div>
+        <div class="col">
+          <input type="text" class="form-control" [(ngModel)]="editingTrip.resort" placeholder="Resort">
+        </div>
+        <div class="col">
+          <input type="number" class="form-control" [(ngModel)]="editingTrip.perPerson" placeholder="Price">
+        </div>
+        <div class="col-auto">
+          <button class="btn btn-primary" (click)="updateTrip()">Save</button>
+          <button class="btn btn-secondary ml-2" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trip Cards Grid -->
+  <div class="row">
+    <div class="col-md-4" *ngFor="let trip of trips">
+      <app-trip-card [trip]="trip" (edit)="editTrip($event)" (delete)="deleteTrip($event)"></app-trip-card>
+    </div>
+  </div>
+</div>
