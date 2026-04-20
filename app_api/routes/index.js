@@ -1,14 +1,22 @@
 const express = require('express');
 const router = express.Router();
 const tripsController = require('../controllers/trips');
+const authMiddleware = require('../middleware/auth');   // import middleware
 
-// Define API routes
+// Public auth routes
+const authRoutes = require('./auth');
+router.use('/', authRoutes);
+
+// Protected trip routes (require valid JWT)
 router
   .route('/trips')
-  .get(tripsController.tripsList);          // GET all trips
+  .get(authMiddleware, tripsController.tripsList)
+  .post(authMiddleware, tripsController.tripsAdd);
 
 router
   .route('/trips/:tripCode')
-  .get(tripsController.tripsFindCode);       // GET a single trip
+  .get(authMiddleware, tripsController.tripsFindCode)
+  .put(authMiddleware, tripsController.tripsUpdate)
+  .delete(authMiddleware, tripsController.tripsDelete);
 
 module.exports = router;

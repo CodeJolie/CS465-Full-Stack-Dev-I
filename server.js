@@ -1,10 +1,18 @@
 const express = require('express');
 const path = require('path');
 const mongoose = require('mongoose');
+const cors = require('cors');
+require('dotenv').config();  // <-- ADD THIS LINE
+
 const app = express();
 const port = process.env.PORT || 3000;
 
-// ===== NEW: Middleware to parse JSON and URL-encoded data for API =====
+// Middleware
+app.use(cors({
+  origin: 'http://localhost:4200',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],  // <-- ADD OPTIONS
+  allowedHeaders: ['Content-Type', 'Authorization']      // <-- ADD Authorization
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -25,9 +33,9 @@ mongoose.connect('mongodb://127.0.0.1:27017/travlr')
     process.exit(1);
   });
 
-// ===== NEW: Import and mount API routes =====
+// API routes (includes auth and protected trip routes)
 const apiRoutes = require('./app_api/routes');
-app.use('/api', apiRoutes);   // All API endpoints start with /api
+app.use('/api', apiRoutes);
 
 // Existing website routes (customer-facing pages)
 const routes = require('./app_server/routes');
